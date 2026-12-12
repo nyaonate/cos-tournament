@@ -62,6 +62,25 @@ i.l{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font
 #banner small{display:block;font-size:.4em;color:var(--cy);letter-spacing:.4em;text-shadow:none;margin-bottom:6px}
 #banner.show{animation:ban 2.8s}
 @keyframes ban{0%{opacity:0;transform:translate(-50%,-50%) scaleX(.2)}8%{opacity:1;transform:translate(-45%,-50%) scaleX(1.05)}12%{transform:translate(-54%,-50%)}16%,85%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0}}
+#chat{display:none;position:fixed;z-index:1;left:16px;bottom:24px;max-height:min(560px,70vh);width:min(340px,calc((100vw - 980px)/2 - 32px));flex-direction:column;pointer-events:none;background:rgba(7,4,15,.42);border:1px solid rgba(0,240,255,.22);border-left:3px solid var(--cy)}
+@media(min-width:1500px){#chat.on{display:flex}}
+.chat-h{flex:none;padding:8px 12px;font-size:11px;letter-spacing:.3em;color:var(--mut);border-bottom:1px solid rgba(0,240,255,.18)}
+.chat-h::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#ff2a4d;box-shadow:0 0 8px #ff2a4d;animation:pulse 1.4s infinite}
+#chatmsg{flex:0 1 auto;min-height:0;overflow:hidden;padding:6px 0}
+#chatmsg.full{-webkit-mask-image:linear-gradient(transparent,#000 40px);mask-image:linear-gradient(transparent,#000 40px)}
+.msg{padding:4px 12px;font-size:14px;line-height:1.35;color:var(--tx);overflow-wrap:anywhere;text-shadow:0 1px 3px #000}
+.msg b{font-weight:400;margin-right:.45em;text-shadow:0 0 8px currentColor}
+.msg b::after{content:":";color:var(--mut)}
+.msg.in{animation:msgin .5s cubic-bezier(.2,.9,.2,1)}
+@keyframes msgin{0%{opacity:0;transform:translateX(-18px);background:rgba(0,240,255,.35)}60%{opacity:1}100%{transform:none;background:transparent}}
+.msg.paid{margin:6px 10px;padding:7px 10px;color:#10051a;text-shadow:none;background:linear-gradient(100deg,#ff2bd6,#ff7a3d);border-left:3px solid var(--yl);box-shadow:0 0 18px rgba(255,43,214,.6)}
+.msg.paid>span{display:block}
+.msg.paid .ph{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.msg.paid .ph b{margin:0;color:#10051a;text-shadow:none;letter-spacing:.05em}
+.msg.paid .ph b::after{content:none}
+.msg.paid .chip{margin-left:auto;padding:0 7px;font-size:11px;letter-spacing:.15em;white-space:nowrap;background:#10051a;color:var(--yl)}
+.msg.paid.in{animation:paidin .9s cubic-bezier(.2,.9,.2,1)}
+@keyframes paidin{0%{opacity:0;transform:translateX(-30px);filter:brightness(2.4)}40%{opacity:1;filter:brightness(1.7)}100%{transform:none;filter:none}}
 @media(max-width:700px){.card{grid-template-columns:48px minmax(0,1fr) 92px;height:136px;padding:14px 18px 14px 12px}i.l{letter-spacing:.12em}.card.lead{height:156px}.card.lead .rank{font-size:30px}.card.lead .name{font-size:21px}.card.lead .num{font-size:36px}footer.sub{letter-spacing:.2em}.card.lead{z-index:55}.mvp{grid-column:2/-1;grid-row:2}.rank{font-size:24px}.num{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -77,10 +96,12 @@ i.l{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font
 <footer class="sub">Предоставлено <span class="rb">Kujaku Quacom</span></footer>
 </main>
 <div id="banner"></div>
+<aside id="chat"><div class="chat-h">LIVE CHAT</div><div id="chatmsg"></div></aside>
 <script>
 /* ===== НАСТРОЙКИ ===== */
 const CONFIG = {
   SHEET_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSHezPtA4FAnesu1HnX3hEHL8xrEJSktBeSSDgXPNyI2UgWiLIprir1WrhodLOsYGfMTo5GiKXfFgV0/pub?gid=0&single=true&output=csv",     // вставь сюда ссылку на CSV из Google-таблицы (см. README). Пусто = демо-режим
+  CHAT_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSHezPtA4FAnesu1HnX3hEHL8xrEJSktBeSSDgXPNyI2UgWiLIprir1WrhodLOsYGfMTo5GiKXfFgV0/pub?gid=339811633&single=true&output=csv",       // ссылка на CSV таблицы с сообщениями чата. Пусто = чата нет
   REFRESH_SEC: 60    // как часто опрашивать таблицу
 };
 /* ===================== */
@@ -137,6 +158,38 @@ const rows=parseCSV(await res.text());rows.shift();
 data=toTeams(rows);render();
 status(true,'LIVE');document.getElementById('upd').textContent='обновлено '+new Date().toLocaleTimeString('ru-RU');
 }catch(e){console.error(e);status(false,'НЕТ СВЯЗИ');}}
+/* ===== ЧАТ ===== */
+/* столбцы листа с чатом: A ник | B сообщение | C цвет ника (можно пусто) | D спонсор (если заполнено, сообщение выделяется) */
+const DEMO_CHAT=[["Неон_Волк","Красные снова на первом месте?!"],["Дрон-77","ставлю 50 кредитов на Призраков"],["Lilu","Колыбель тишины… жутковато смотреть"],["Ксеро","MVP заслуженный, красавчик"],["Нейрон","Kujaku Quacom, больше крови!"],["МегаБанк_Луны","Поддерживаем сильнейших! Лучшему бойцу раунда — премия от нас.","","МегаБанк 500 ₡"],["Тень","кто вообще спонсирует синих?"],["Бит_Рейнджер","реклама МегаБанка уже достала xD"],["Вайпер","не переключайтесь, сейчас будет жарко 🔥"]];
+const chatEl=document.getElementById('chat'),chatBox=document.getElementById('chatmsg'),MAXMSG=12;
+let shown=null,queue=[],qt=null;
+function hashNick(n){let h=2166136261;for(const ch of n.toLowerCase()){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+function nickColor(n,c){return parseColor(c)||'hsl('+(hashNick(n)%360)+' 100% 64%)';}
+function rowToMsg(r){const nick=(r[0]||'').trim(),sp=(r[3]||'').trim();
+return {nick,text:(r[1]||'').trim().slice(0,220),color:nickColor(nick,r[2]),paid:!!sp,chip:/^(sponsor|спонсор|да|yes|true|x|\+|✓|1)$/i.test(sp)?'SPONSOR':sp.slice(0,24)};}
+function trim(){let cut=false;while(chatBox.children.length>MAXMSG||(chatBox.scrollHeight>chatBox.clientHeight+1&&chatBox.children.length>1)){chatBox.firstChild.remove();cut=true;}
+if(cut)chatBox.classList.add('full');}
+function addMsg(m,anim){const d=mk('div','msg'+(m.paid?' paid':'')+(anim?' in':'')),b=mk('b',null,m.nick);
+if(m.paid){const h=mk('div','ph');h.append(b,mk('span','chip',m.chip));d.append(h,mk('span',null,m.text));}
+else{b.style.color=m.color;d.append(b,mk('span',null,m.text));}
+chatBox.append(d);trim();}
+function pump(){if(qt||!queue.length)return;addMsg(queue.shift(),true);qt=setTimeout(()=>{qt=null;pump();},900);}
+function applyChat(rows){
+const msgs=rows.map(rowToMsg).filter(m=>m.nick||m.text);
+const keys=msgs.map(m=>m.nick+'\u0001'+m.text+'\u0001'+m.chip);
+const ok=shown&&keys.length>=shown.length&&shown.every((k,i)=>keys[i]===k);
+if(!ok){queue=[];chatBox.textContent='';chatBox.classList.remove('full');msgs.slice(-MAXMSG).forEach(m=>addMsg(m,false));}
+else{msgs.slice(shown.length).forEach(m=>queue.push(m));queue=queue.slice(-MAXMSG);}
+shown=keys;pump();}
+async function loadChat(){try{
+const u=CONFIG.CHAT_URL+(CONFIG.CHAT_URL.includes('?')?'&':'?')+'_='+Date.now();
+const res=await fetch(u,{cache:'no-store'});if(!res.ok)throw new Error(res.status);
+const rows=parseCSV(await res.text());rows.shift();applyChat(rows);}catch(e){console.error(e);}}
+function demoChat(){let i=5;DEMO_CHAT.slice(0,5).forEach(r=>addMsg(rowToMsg(r),false));
+setInterval(()=>{queue.push(rowToMsg(DEMO_CHAT[i++%DEMO_CHAT.length]));pump();},4500);}
+if(CONFIG.CHAT_URL){chatEl.classList.add('on');loadChat();setInterval(()=>{if(!document.hidden)loadChat();},CONFIG.REFRESH_SEC*1000);}
+else if(!CONFIG.SHEET_URL){chatEl.classList.add('on');demoChat();}
+window.addEventListener('resize',trim);if(document.fonts)document.fonts.ready.then(trim);
 if(document.fonts)document.fonts.ready.then(fitAll);
 window.addEventListener('resize',fitAll);
 load();

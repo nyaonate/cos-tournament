@@ -102,6 +102,7 @@ i.l{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font
 const CONFIG = {
   SHEET_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSHezPtA4FAnesu1HnX3hEHL8xrEJSktBeSSDgXPNyI2UgWiLIprir1WrhodLOsYGfMTo5GiKXfFgV0/pub?gid=0&single=true&output=csv",     // вставь сюда ссылку на CSV из Google-таблицы (см. README). Пусто = демо-режим
   CHAT_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSHezPtA4FAnesu1HnX3hEHL8xrEJSktBeSSDgXPNyI2UgWiLIprir1WrhodLOsYGfMTo5GiKXfFgV0/pub?gid=339811633&single=true&output=csv",       // ссылка на CSV таблицы с сообщениями чата. Пусто = чата нет
+  CHAT_INTERVAL_SEC: 4.5,  // как часто чат «подкидывает» очередное сообщение из таблицы (сек)
   REFRESH_SEC: 60    // как часто опрашивать таблицу
 };
 /* ===================== */
@@ -162,7 +163,7 @@ status(true,'LIVE');document.getElementById('upd').textContent='обновлен
 /* столбцы листа с чатом: A ник | B сообщение | C цвет ника (можно пусто) | D спонсор (если заполнено, сообщение выделяется) */
 const DEMO_CHAT=[["Неон_Волк","Красные снова на первом месте?!"],["Дрон-77","ставлю 50 кредитов на Призраков"],["Lilu","Колыбель тишины… жутковато смотреть"],["Ксеро","MVP заслуженный, красавчик"],["Нейрон","Kujaku Quacom, больше крови!"],["МегаБанк_Луны","Поддерживаем сильнейших! Лучшему бойцу раунда — премия от нас.","","МегаБанк 500 ₡"],["Тень","кто вообще спонсирует синих?"],["Бит_Рейнджер","реклама МегаБанка уже достала xD"],["Вайпер","не переключайтесь, сейчас будет жарко 🔥"]];
 const chatEl=document.getElementById('chat'),chatBox=document.getElementById('chatmsg'),MAXMSG=12;
-let shown=null,queue=[],qt=null;
+let all=[],pos=0,shownKeys=null,prio=[],ticker=null,dt=null;
 function hashNick(n){let h=2166136261;for(const ch of n.toLowerCase()){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
 function nickColor(n,c){return parseColor(c)||'hsl('+(hashNick(n)%360)+' 100% 64%)';}
 function rowToMsg(r){const nick=(r[0]||'').trim(),sp=(r[3]||'').trim();
@@ -173,20 +174,24 @@ function addMsg(m,anim){const d=mk('div','msg'+(m.paid?' paid':'')+(anim?' in':'
 if(m.paid){const h=mk('div','ph');h.append(b,mk('span','chip',m.chip));d.append(h,mk('span',null,m.text));}
 else{b.style.color=m.color;d.append(b,mk('span',null,m.text));}
 chatBox.append(d);trim();}
-function pump(){if(qt||!queue.length)return;addMsg(queue.shift(),true);qt=setTimeout(()=>{qt=null;pump();},900);}
+const INIT=5;
+function key(m){return m.nick+'\u0001'+m.text+'\u0001'+m.chip;}
+function begin(msgs,fromStart){all=msgs;prio=[];chatBox.textContent='';chatBox.classList.remove('full');
+const f=fromStart?msgs.slice(0,INIT):msgs.slice(-INIT);f.forEach(m=>addMsg(m,false));pos=fromStart?f.length:0;
+if(!ticker)ticker=setInterval(tick,(CONFIG.CHAT_INTERVAL_SEC||4.5)*1000);}
+function tick(){if(prio.length||dt||all.length<=INIT)return;addMsg(all[pos%all.length],true);pos++;}
+function drain(){if(dt||!prio.length)return;addMsg(prio.shift(),true);dt=setTimeout(()=>{dt=null;drain();},900);}
 function applyChat(rows){
-const msgs=rows.map(rowToMsg).filter(m=>m.nick||m.text);
-const keys=msgs.map(m=>m.nick+'\u0001'+m.text+'\u0001'+m.chip);
-const ok=shown&&keys.length>=shown.length&&shown.every((k,i)=>keys[i]===k);
-if(!ok){queue=[];chatBox.textContent='';chatBox.classList.remove('full');msgs.slice(-MAXMSG).forEach(m=>addMsg(m,false));}
-else{msgs.slice(shown.length).forEach(m=>queue.push(m));queue=queue.slice(-MAXMSG);}
-shown=keys;pump();}
+const msgs=rows.map(rowToMsg).filter(m=>m.nick||m.text),keys=msgs.map(key);
+const same=shownKeys&&keys.length>=shownKeys.length&&shownKeys.every((k,i)=>keys[i]===k);
+if(!same)begin(msgs,false);
+else{prio.push(...msgs.slice(shownKeys.length));prio=prio.slice(-MAXMSG);all=msgs;drain();}
+shownKeys=keys;}
 async function loadChat(){try{
 const u=CONFIG.CHAT_URL+(CONFIG.CHAT_URL.includes('?')?'&':'?')+'_='+Date.now();
 const res=await fetch(u,{cache:'no-store'});if(!res.ok)throw new Error(res.status);
 const rows=parseCSV(await res.text());rows.shift();applyChat(rows);}catch(e){console.error(e);}}
-function demoChat(){let i=5;DEMO_CHAT.slice(0,5).forEach(r=>addMsg(rowToMsg(r),false));
-setInterval(()=>{queue.push(rowToMsg(DEMO_CHAT[i++%DEMO_CHAT.length]));pump();},4500);}
+function demoChat(){begin(DEMO_CHAT.map(rowToMsg),true);}
 if(CONFIG.CHAT_URL){chatEl.classList.add('on');loadChat();setInterval(()=>{if(!document.hidden)loadChat();},CONFIG.REFRESH_SEC*1000);}
 else if(!CONFIG.SHEET_URL){chatEl.classList.add('on');demoChat();}
 window.addEventListener('resize',trim);if(document.fonts)document.fonts.ready.then(trim);

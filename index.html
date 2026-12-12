@@ -23,6 +23,8 @@ h1::after{color:var(--yl);text-shadow:none;transform:translateX(3px);animation:g
 @keyframes gl2{0%,80%,100%{clip-path:inset(0 0 100% 0)}82%{clip-path:inset(40% 0 30% 0);transform:translateX(6px)}86%{clip-path:inset(5% 0 80% 0);transform:translateX(-4px)}}
 .sub{margin-top:10px;color:var(--mut);letter-spacing:.35em;font-size:13px;text-transform:uppercase}
 footer.sub{text-align:center;margin-top:40px;line-height:1.9}
+.rb{background:linear-gradient(90deg,#ff2a4d,#ff9a1f,#fcee09,#39ff14,#00f0ff,#3d8bff,#b44cff,#ff2bd6,#ff2a4d);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:rb 4s linear infinite}
+@keyframes rb{to{background-position:200% 0}}
 footer.sub b{font-weight:400;letter-spacing:.15em}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;font-size:13px;color:var(--mut)}
 .live{display:flex;align-items:center;gap:8px;letter-spacing:.2em}
@@ -42,7 +44,7 @@ i.l{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font
 .num{white-space:nowrap;font:800 38px Orbitron,sans-serif;color:var(--tx);text-shadow:0 0 14px var(--cy)}
 .num.bump{animation:bump .6s}
 @keyframes bump{30%{color:var(--yl);text-shadow:0 0 20px var(--yl);transform:scale(1.18)}}
-.card.lead{border-left-color:var(--yl);background:linear-gradient(100deg,color-mix(in srgb,var(--tc) 16%,transparent),var(--panel) 45%)}
+.card.lead{border-left-color:var(--yl);background:linear-gradient(100deg,color-mix(in srgb,var(--tc) 55%,transparent) 0%,color-mix(in srgb,var(--tc) 30%,transparent) 50%,color-mix(in srgb,var(--tc) 8%,transparent) 85%,var(--panel) 100%)}
 .card.lead .rank{color:var(--yl);text-shadow:0 0 14px var(--yl)}
 .card.lead .name{color:var(--yl);text-shadow:0 0 12px rgba(252,238,9,.6)}
 .card.lead{height:126px}
@@ -51,8 +53,8 @@ i.l{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font
 .card.lead .num{font-size:48px}
 .card.lead::before{content:"LEADER";position:absolute;top:0;right:26px;padding:1px 8px;font-size:10px;letter-spacing:.3em;background:var(--yl);color:#000}
 .main-sweep{position:absolute;inset:0;pointer-events:none}
-.card.lead .main-sweep{background:linear-gradient(100deg,transparent 40%,rgba(252,238,9,.18) 50%,transparent 60%);background-size:250% 100%;animation:sweep 4s linear infinite;pointer-events:none}
-@keyframes sweep{from{background-position:150% 0}to{background-position:-100% 0}}
+.card.lead .main-sweep{background:linear-gradient(100deg,transparent 40%,rgba(252,238,9,.18) 50%,transparent 60%);background-size:250% 100%;background-repeat:no-repeat;animation:sweep 4s linear infinite;pointer-events:none}
+@keyframes sweep{from{background-position:100% 0}70%,to{background-position:0 0}}
 .card.newlead{animation:shake .9s steps(2) 2}
 @keyframes shake{0%{transform:translate(0)}20%{transform:translate(-8px,2px) skewX(-6deg);filter:hue-rotate(90deg)}40%{transform:translate(7px,-2px) skewX(5deg);filter:hue-rotate(-60deg)}60%{transform:translate(-4px,0)}80%{transform:translate(5px,1px) skewX(-3deg);filter:saturate(3)}100%{transform:none;filter:none}}
 #banner{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:60;pointer-events:none;opacity:0;text-align:center;font:800 clamp(22px,6vw,52px) Orbitron,sans-serif;color:var(--yl);letter-spacing:.1em;text-shadow:3px 0 var(--mg),-3px 0 var(--cy),0 0 30px var(--yl);background:rgba(7,4,15,.85);padding:18px 28px;border-top:2px solid var(--mg);border-bottom:2px solid var(--cy)}
@@ -66,12 +68,12 @@ i.l{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font
 <body>
 <main>
 <header>
-<h1 data-t="CRAFLE OF SILENCE">CRAFLE OF SILENCE</h1>
+<h1 data-t="CRADLE OF SILENCE">CRADLE OF SILENCE</h1>
 <div class="sub">Турнир наёмников // Первое в своем роде реалити-шоу// Европа // Заброшенная тюрьма "Колыбель тишины"</div>
 </header>
 <div class="bar"><div class="live" id="live"><i></i><span id="st">ПОДКЛЮЧЕНИЕ…</span></div><span id="upd"></span></div>
 <div id="list"></div>
-<footer class="sub">Предоставлено вам Kujaku Quacom // Сделано с любовью <b>❤️🧡💛💚💙💜</b></footer>
+<footer class="sub">Предоставлено вам <span class="rb">Kujaku Quacom</span></footer>
 </main>
 <div id="banner"></div>
 <script>

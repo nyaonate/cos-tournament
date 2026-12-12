@@ -22,28 +22,36 @@ h1::after{color:var(--yl);text-shadow:none;transform:translateX(3px);animation:g
 @keyframes gl1{0%,88%,100%{clip-path:inset(0 0 100% 0)}90%{clip-path:inset(10% 0 55% 0);transform:translateX(-6px)}94%{clip-path:inset(60% 0 8% 0);transform:translateX(4px)}}
 @keyframes gl2{0%,80%,100%{clip-path:inset(0 0 100% 0)}82%{clip-path:inset(40% 0 30% 0);transform:translateX(6px)}86%{clip-path:inset(5% 0 80% 0);transform:translateX(-4px)}}
 .sub{margin-top:10px;color:var(--mut);letter-spacing:.35em;font-size:13px;text-transform:uppercase}
+footer.sub{text-align:center;margin-top:40px;line-height:1.9}
+footer.sub b{font-weight:400;letter-spacing:.15em}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;font-size:13px;color:var(--mut)}
 .live{display:flex;align-items:center;gap:8px;letter-spacing:.2em}
 .live i{width:9px;height:9px;border-radius:50%;background:var(--mut)}
 .live.on i{background:#39ff14;box-shadow:0 0 10px #39ff14;animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.3}}
 #list{position:relative;display:flex;flex-direction:column;gap:12px}
-.card{position:relative;display:grid;grid-template-columns:70px 1fr 220px 130px;align-items:center;gap:14px;padding:16px 22px 16px 16px;background:linear-gradient(100deg,rgba(0,240,255,.1),var(--panel) 40%);border-left:4px solid var(--cy);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));transition:background .4s,border-color .4s}
+.card{--tc:var(--yl);position:relative;display:grid;grid-template-columns:70px minmax(0,1fr) 240px 130px;height:104px;width:100%;flex:0 0 auto;align-items:center;gap:14px;padding:16px 22px 16px 16px;background:linear-gradient(100deg,rgba(0,240,255,.1),var(--panel) 40%);border-left:4px solid var(--cy);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));transition:background .4s,border-color .4s}
 .card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--cy),transparent)}
 .rank{font:800 34px Orbitron,sans-serif;color:var(--cy);text-shadow:0 0 12px var(--cy)}
-.name{font:800 clamp(18px,3vw,26px) Orbitron,sans-serif;letter-spacing:.05em;overflow-wrap:anywhere}
-i.l{display:block;font-style:normal;font-size:11px;letter-spacing:.25em;color:var(--mut);margin-bottom:2px}
+.name{font:800 clamp(18px,3vw,26px) Orbitron,sans-serif;letter-spacing:.05em;white-space:nowrap}
+i.l{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:normal;font-size:11px;letter-spacing:.25em;color:var(--mut);margin-bottom:2px}
+.spn span,.mvp span{display:block;white-space:nowrap}
 .spn span{color:var(--mg);text-shadow:0 0 8px rgba(255,43,214,.7)}
 .mvp span{color:var(--yl)}
 .pts{text-align:right}
-.num{font:800 38px Orbitron,sans-serif;color:var(--tx);text-shadow:0 0 14px var(--cy)}
+.num{white-space:nowrap;font:800 38px Orbitron,sans-serif;color:var(--tx);text-shadow:0 0 14px var(--cy)}
 .num.bump{animation:bump .6s}
 @keyframes bump{30%{color:var(--yl);text-shadow:0 0 20px var(--yl);transform:scale(1.18)}}
-.card.lead{border-left-color:var(--yl);background:linear-gradient(100deg,rgba(252,238,9,.16),var(--panel) 45%)}
+.card.lead{border-left-color:var(--yl);background:linear-gradient(100deg,color-mix(in srgb,var(--tc) 16%,transparent),var(--panel) 45%)}
 .card.lead .rank{color:var(--yl);text-shadow:0 0 14px var(--yl)}
 .card.lead .name{color:var(--yl);text-shadow:0 0 12px rgba(252,238,9,.6)}
+.card.lead{height:126px}
+.card.lead .rank{font-size:42px}
+.card.lead .name{font-size:clamp(20px,3.4vw,31px)}
+.card.lead .num{font-size:48px}
 .card.lead::before{content:"LEADER";position:absolute;top:0;right:26px;padding:1px 8px;font-size:10px;letter-spacing:.3em;background:var(--yl);color:#000}
-.card.lead .main-sweep{position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(252,238,9,.18) 50%,transparent 60%);background-size:250% 100%;animation:sweep 4s linear infinite;pointer-events:none}
+.main-sweep{position:absolute;inset:0;pointer-events:none}
+.card.lead .main-sweep{background:linear-gradient(100deg,transparent 40%,rgba(252,238,9,.18) 50%,transparent 60%);background-size:250% 100%;animation:sweep 4s linear infinite;pointer-events:none}
 @keyframes sweep{from{background-position:150% 0}to{background-position:-100% 0}}
 .card.newlead{animation:shake .9s steps(2) 2}
 @keyframes shake{0%{transform:translate(0)}20%{transform:translate(-8px,2px) skewX(-6deg);filter:hue-rotate(90deg)}40%{transform:translate(7px,-2px) skewX(5deg);filter:hue-rotate(-60deg)}60%{transform:translate(-4px,0)}80%{transform:translate(5px,1px) skewX(-3deg);filter:saturate(3)}100%{transform:none;filter:none}}
@@ -51,18 +59,19 @@ i.l{display:block;font-style:normal;font-size:11px;letter-spacing:.25em;color:va
 #banner small{display:block;font-size:.4em;color:var(--cy);letter-spacing:.4em;text-shadow:none;margin-bottom:6px}
 #banner.show{animation:ban 2.8s}
 @keyframes ban{0%{opacity:0;transform:translate(-50%,-50%) scaleX(.2)}8%{opacity:1;transform:translate(-45%,-50%) scaleX(1.05)}12%{transform:translate(-54%,-50%)}16%,85%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0}}
-@media(max-width:700px){.card{grid-template-columns:48px 1fr auto;padding:14px 18px 14px 12px}.mvp{grid-column:2/-1;grid-row:2}.rank{font-size:24px}.num{font-size:28px}}
+@media(max-width:700px){.card{grid-template-columns:48px minmax(0,1fr) 92px;height:136px;padding:14px 18px 14px 12px}i.l{letter-spacing:.12em}.card.lead{height:156px}.card.lead .rank{font-size:30px}.card.lead .name{font-size:21px}.card.lead .num{font-size:36px}footer.sub{letter-spacing:.2em}.mvp{grid-column:2/-1;grid-row:2}.rank{font-size:24px}.num{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<h1 data-t="Cradle of Silence">Cradle of Silence</h1>
+<h1 data-t="CRAFLE OF SILENCE">CRAFLE OF SILENCE</h1>
 <div class="sub">Турнир наёмников // Первое в своем роде реалити-шоу// Европа // Заброшенная тюрьма "Колыбель тишины"</div>
 </header>
 <div class="bar"><div class="live" id="live"><i></i><span id="st">ПОДКЛЮЧЕНИЕ…</span></div><span id="upd"></span></div>
 <div id="list"></div>
+<footer class="sub">Предоставлено вам Kujaku Quacom // Сделано с любовью <b>❤️🧡💛💚💙💜</b></footer>
 </main>
 <div id="banner"></div>
 <script>
@@ -72,9 +81,14 @@ const CONFIG = {
   REFRESH_SEC: 15    // как часто опрашивать таблицу
 };
 /* ===================== */
-const DEMO=[["Красный Протокол","НейроКорп",42,"Vex"],["Призраки Орбиты","Ост-Тех",57,"Ninja-9"],["Ржавые Волки","Дрейк Индастриз",31,"Грим"],["Нулевой Сектор","Аксиом Ltd",48,"Лис"],["Кибер-Шакалы","МегаБанк Луны",25,"Тэк"]];
+const DEMO=[["Красный Протокол","НейроКорп",42,"Vex","красный"],["Призраки Орбиты","Ост-Тех",57,"Ninja-9","фиолетовый"],["Ржавые Волки","Дрейк Индастриз",31,"Грим","зелёный"],["Нулевой Сектор","Аксиом Ltd",48,"Лис","жёлтый"],["Кибер-Шакалы","МегаБанк Луны",25,"Тэк","синий"]];
 const list=document.getElementById('list'),banner=document.getElementById('banner');
 const els={};let data=[],prevLead=null,first=true;
+const PAL={red:'#ff2a4d',blue:'#3d8bff',purple:'#b44cff',green:'#39ff14',yellow:'#fcee09'};
+const WORDS=[[/красн|\bred\b/,'red'],[/син(ий|яя|ее|ие|их|им|его)|\bblue\b/,'blue'],[/фиолет|пурпур|\bpurple\b|\bviolet\b/,'purple'],[/зелен|\bgreen\b/,'green'],[/желт|\byellow\b/,'yellow']];
+function parseColor(v){v=String(v||'').trim().toLowerCase().replace(/ё/g,'е');if(!v)return '';
+if(/^#([0-9a-f]{3}|[0-9a-f]{6})$/.test(v))return v;
+for(const [re,k] of WORDS)if(re.test(v))return PAL[k];return '';}
 function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 function parseCSV(t){const rows=[];let r=[],f='',q=false;
 for(let i=0;i<t.length;i++){const c=t[i];
@@ -83,7 +97,9 @@ else if(c==='"')q=true;else if(c===','){r.push(f);f='';}
 else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f='';}else f+=c;}
 if(f!==''||r.length){r.push(f);rows.push(r);}return rows;}
 function toTeams(rows){return rows.map((r,i)=>({id:'r'+i,idx:i,name:(r[0]||'').trim(),sponsor:(r[1]||'—').trim()||'—',
-points:Number(String(r[2]||'0').replace(/\s/g,'').replace(',','.'))||0,mvp:(r[3]||'—').trim()||'—'})).filter(t=>t.name).slice(0,12);}
+points:Number(String(r[2]||'0').replace(/\s/g,'').replace(',','.'))||0,mvp:(r[3]||'—').trim()||'—',color:parseColor(r[4])||parseColor(r[0])})).filter(t=>t.name).slice(0,12);}
+function fit(el){el.style.fontSize='';let fs=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&fs>10){fs-=1;el.style.fontSize=fs+'px';}}
+function fitAll(){Object.values(els).forEach(e=>[e.n,e.sv,e.vv].forEach(fit));}
 function build(id){
 const c=mk('div','card'),r=mk('div','rank'),m=mk('div','main'),n=mk('div','name'),s=mk('div','spn'),sv=mk('span'),
 v=mk('div','mvp'),vv=mk('span'),p=mk('div','pts'),pn=mk('div','num','0');
@@ -100,8 +116,9 @@ Object.keys(els).forEach(id=>{if(!data.some(t=>t.id===id)){els[id].c.remove();de
 const old={};data.forEach(t=>{if(els[t.id])old[t.id]=els[t.id].c.getBoundingClientRect().top;else build(t.id);});
 const sorted=data.slice().sort((a,b)=>b.points-a.points||a.idx-b.idx);
 sorted.forEach((t,i)=>{const e=els[t.id];list.append(e.c);
-e.r.textContent=String(i+1).padStart(2,'0');e.n.textContent=t.name;e.sv.textContent=t.sponsor;e.vv.textContent=t.mvp;
+e.r.textContent=String(i+1).padStart(2,'0');e.n.textContent=t.name;e.sv.textContent=t.sponsor;e.vv.textContent=t.mvp;e.c.style.setProperty('--tc',t.color||'');
 tween(e.pn,t.points);e.c.classList.toggle('lead',i===0&&t.points>0);});
+fitAll();
 sorted.forEach(t=>{if(!(t.id in old))return;const c=els[t.id].c,dy=old[t.id]-c.getBoundingClientRect().top;
 if(dy){c.style.transition='none';c.style.transform='translateY('+dy+'px)';void c.offsetWidth;c.style.transition='transform .7s cubic-bezier(.2,.9,.2,1)';c.style.transform='';}});
 const L=sorted[0];if(!L)return;const has=L.points>0;
@@ -117,6 +134,8 @@ const rows=parseCSV(await res.text());rows.shift();
 data=toTeams(rows);render();
 status(true,'LIVE');document.getElementById('upd').textContent='обновлено '+new Date().toLocaleTimeString('ru-RU');
 }catch(e){console.error(e);status(false,'НЕТ СВЯЗИ');}}
+if(document.fonts)document.fonts.ready.then(fitAll);
+window.addEventListener('resize',fitAll);
 load();
 setInterval(()=>{if(!document.hidden)load();},CONFIG.REFRESH_SEC*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});

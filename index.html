@@ -38,7 +38,8 @@ footer.sub b{font-weight:400;letter-spacing:.15em}
 .name{font:800 clamp(18px,3vw,26px) Orbitron,sans-serif;letter-spacing:.05em;white-space:nowrap}
 i.l{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:normal;font-size:11px;letter-spacing:.25em;color:var(--mut);margin-bottom:2px}
 .spn span,.mvp span{display:block;white-space:nowrap}
-.spn span{color:var(--mg);text-shadow:0 0 8px rgba(255,43,214,.7)}
+.spn span{display:inline-block;max-width:100%;vertical-align:top;background:var(--mg);color:#10051a;padding:1px 8px;box-shadow:0 0 12px rgba(255,43,214,.55)}
+.spn i.l{margin:4px 0 0}
 .mvp span{color:var(--yl)}
 .pts{text-align:right}
 .num{white-space:nowrap;font:800 38px Orbitron,sans-serif;color:var(--tx);text-shadow:0 0 14px var(--cy)}
@@ -61,7 +62,7 @@ i.l{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font
 #banner small{display:block;font-size:.4em;color:var(--cy);letter-spacing:.4em;text-shadow:none;margin-bottom:6px}
 #banner.show{animation:ban 2.8s}
 @keyframes ban{0%{opacity:0;transform:translate(-50%,-50%) scaleX(.2)}8%{opacity:1;transform:translate(-45%,-50%) scaleX(1.05)}12%{transform:translate(-54%,-50%)}16%,85%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0}}
-@media(max-width:700px){.card{grid-template-columns:48px minmax(0,1fr) 92px;height:136px;padding:14px 18px 14px 12px}i.l{letter-spacing:.12em}.card.lead{height:156px}.card.lead .rank{font-size:30px}.card.lead .name{font-size:21px}.card.lead .num{font-size:36px}footer.sub{letter-spacing:.2em}.mvp{grid-column:2/-1;grid-row:2}.rank{font-size:24px}.num{font-size:28px}}
+@media(max-width:700px){.card{grid-template-columns:48px minmax(0,1fr) 92px;height:136px;padding:14px 18px 14px 12px}i.l{letter-spacing:.12em}.card.lead{height:156px}.card.lead .rank{font-size:30px}.card.lead .name{font-size:21px}.card.lead .num{font-size:36px}footer.sub{letter-spacing:.2em}.card.lead{z-index:55}.mvp{grid-column:2/-1;grid-row:2}.rank{font-size:24px}.num{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -105,7 +106,7 @@ function fitAll(){Object.values(els).forEach(e=>[e.n,e.sv,e.vv].forEach(fit));}
 function build(id){
 const c=mk('div','card'),r=mk('div','rank'),m=mk('div','main'),n=mk('div','name'),s=mk('div','spn'),sv=mk('span'),
 v=mk('div','mvp'),vv=mk('span'),p=mk('div','pts'),pn=mk('div','num','0');
-s.append(mk('i','l','ГЛАВНЫЙ СПОНСОР'),sv);m.append(n,s);v.append(mk('i','l','MVP ПОСЛЕДНЕГО СОСТЯЗАНИЯ'),vv);p.append(mk('i','l','ОЧКИ'),pn);
+s.append(sv,mk('i','l','ГЛАВНЫЙ СПОНСОР'));m.append(n,s);v.append(mk('i','l','MVP ПОСЛЕДНЕГО СОСТЯЗАНИЯ'),vv);p.append(mk('i','l','ОЧКИ'),pn);
 c.append(mk('div','main-sweep'),r,m,v,p);list.append(c);els[id]={c,r,n,sv,vv,pn};}
 function tween(el,to){const from=Number(el.dataset.v);el.dataset.v=to;if(isNaN(from)||from===to){el.textContent=to;return;}
 el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');const t0=performance.now();

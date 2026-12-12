@@ -128,7 +128,7 @@ function fitAll(){Object.values(els).forEach(e=>[e.n,e.sv,e.vv].forEach(fit));}
 function build(id){
 const c=mk('div','card'),r=mk('div','rank'),m=mk('div','main'),n=mk('div','name'),s=mk('div','spn'),sv=mk('span'),
 v=mk('div','mvp'),vv=mk('span'),p=mk('div','pts'),pn=mk('div','num','0');
-s.append(sv,mk('i','l','СПОНСОР ПРЕДЫДУЩЕГО РАУНДА'));m.append(n,s);v.append(mk('i','l','MVP ПОСЛЕДНЕГО РАУНДА'),vv);p.append(mk('i','l','ОЧКИ'),pn);
+s.append(sv,mk('i','l','СПОНСОР ПОСЛЕДНЕГО РАУНДА'));m.append(n,s);v.append(mk('i','l','MVP ПОСЛЕДНЕГО РАУНДА'),vv);p.append(mk('i','l','ОЧКИ'),pn);
 c.append(mk('div','main-sweep'),r,m,v,p);list.append(c);els[id]={c,r,n,sv,vv,pn};}
 function tween(el,to){const from=Number(el.dataset.v);el.dataset.v=to;if(isNaN(from)||from===to){el.textContent=to;return;}
 el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');const t0=performance.now();

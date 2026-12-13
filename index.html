@@ -49,6 +49,7 @@ i.l{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font
 .card.lead .rank{color:var(--yl);text-shadow:0 0 14px var(--yl)}
 .card.lead .name{color:var(--yl);text-shadow:0 0 12px rgba(252,238,9,.6)}
 .card.lead{height:126px}
+.card.lead .spn i.l{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 2px #000}
 .card.lead .rank{font-size:42px}
 .card.lead .name{font-size:clamp(20px,3.4vw,31px)}
 .card.lead .num{font-size:48px}
@@ -101,8 +102,8 @@ i.l{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font
 /* ===== НАСТРОЙКИ ===== */
 const CONFIG = {
   SHEET_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSHezPtA4FAnesu1HnX3hEHL8xrEJSktBeSSDgXPNyI2UgWiLIprir1WrhodLOsYGfMTo5GiKXfFgV0/pub?gid=0&single=true&output=csv",     // вставь сюда ссылку на CSV из Google-таблицы (см. README). Пусто = демо-режим
-  CHAT_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSHezPtA4FAnesu1HnX3hEHL8xrEJSktBeSSDgXPNyI2UgWiLIprir1WrhodLOsYGfMTo5GiKXfFgV0/pub?gid=339811633&single=true&output=csv",       // ссылка на CSV таблицы с сообщениями чата. Пусто = чата нет
-  CHAT_INTERVAL_SEC: 1.5,  // как часто чат «подкидывает» очередное сообщение из таблицы (сек)
+  CHAT_URL: "",       // ссылка на CSV таблицы с сообщениями чата. Пусто = чата нет
+  CHAT_INTERVAL_SEC: 4.5,  // как часто чат «подкидывает» очередное сообщение из таблицы (сек)
   REFRESH_SEC: 60    // как часто опрашивать таблицу
 };
 /* ===================== */
@@ -128,7 +129,7 @@ function fitAll(){Object.values(els).forEach(e=>[e.n,e.sv,e.vv].forEach(fit));}
 function build(id){
 const c=mk('div','card'),r=mk('div','rank'),m=mk('div','main'),n=mk('div','name'),s=mk('div','spn'),sv=mk('span'),
 v=mk('div','mvp'),vv=mk('span'),p=mk('div','pts'),pn=mk('div','num','0');
-s.append(sv,mk('i','l','ГЛАВНЫЙ СПОНСОР'));m.append(n,s);v.append(mk('i','l','MVP ПОСЛЕДНЕГО РАУНДА'),vv);p.append(mk('i','l','ОЧКИ'),pn);
+s.append(sv,mk('i','l','ГЛАВНЫЙ СПОНСОР'));m.append(n,s);v.append(mk('i','l','MVP ПОСЛЕДНЕГО СОСТЯЗАНИЯ'),vv);p.append(mk('i','l','ОЧКИ'),pn);
 c.append(mk('div','main-sweep'),r,m,v,p);list.append(c);els[id]={c,r,n,sv,vv,pn};}
 function tween(el,to){const from=Number(el.dataset.v);el.dataset.v=to;if(isNaN(from)||from===to){el.textContent=to;return;}
 el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');const t0=performance.now();
